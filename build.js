@@ -8,6 +8,7 @@
 // Every other root .html (index, name-them-all) is copied through as-is.
 //
 const fs = require("fs");
+const { quizMetadata, appleBanner } = require("./metadata");
 
 const OUT = "dist";
 const STATIC = ["index.html", "name-them-all.html"];
@@ -32,6 +33,8 @@ fs.cpSync("gameplay", `${OUT}/gameplay`, { recursive: true });
 const EGG_PAGE = "pinpoint.html";   // the easter egg lives on exactly one page
 
 const write = (name, html) => {
+  if (name === "index.html") html = quizMetadata(html);
+  html = appleBanner(html);
   fs.writeFileSync(`${OUT}/${name}`, html + theme + design + (name === "index.html" ? signFont + wrap("headline.js") + wrap("previews.js") : "") + (name === EGG_PAGE && WITH_EGG ? egg : ""));
   console.log(`${OUT}/${name}  ${(fs.statSync(`${OUT}/${name}`).size / 1024).toFixed(0)}K`);
 };
