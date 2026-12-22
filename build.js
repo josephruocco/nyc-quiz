@@ -22,7 +22,7 @@ const WITH_EGG = process.env.PENGUIN !== "0";
 
 const wrap = f => `\n<script>\n${fs.readFileSync(f, "utf8")}</script>\n`;
 const design = `\n<style>\n${fs.readFileSync("design.css", "utf8")}</style>\n`;
-const signFont = `<style>@font-face { font-family:"Overpass"; src:url(data:font/ttf;base64,${fs.readFileSync("fonts/Overpass.ttf").toString("base64")}) format("truetype"); font-weight:100 900; font-display:swap; }</style>`;
+const signFont = `<style>@font-face { font-family:"Overpass"; src:url(data:font/woff2;base64,${fs.readFileSync("fonts/overpass-latin.woff2").toString("base64")}) format("woff2"); font-weight:400 800; font-display:swap; unicode-range:U+0020-00B6,U+00B8-FFFF; }</style>`; // the middle dot is drawn by the fallback font, Overpass sets it too tight
 const theme = wrap("theme.js").replace('"/*STREETSCAPE*/"', () => JSON.stringify(fs.readFileSync("streetscape.svg", "utf8")));                      // every page
 const egg = WITH_EGG ? wrap("penguin.js") : "";
 
@@ -35,7 +35,7 @@ const EGG_PAGE = "pinpoint.html";   // the easter egg lives on exactly one page
 const write = (name, html) => {
   if (name === "index.html") html = quizMetadata(html);
   html = appleBanner(html);
-  fs.writeFileSync(`${OUT}/${name}`, html + theme + design + (name === "index.html" ? signFont + wrap("headline.js") + wrap("previews.js") : "") + (name === EGG_PAGE && WITH_EGG ? egg : ""));
+  fs.writeFileSync(`${OUT}/${name}`, html + theme + design + signFont + (name === "index.html" ? wrap("headline.js") + wrap("previews.js") : "") + (name === EGG_PAGE && WITH_EGG ? egg : ""));
   console.log(`${OUT}/${name}  ${(fs.statSync(`${OUT}/${name}`).size / 1024).toFixed(0)}K`);
 };
 

@@ -118,6 +118,11 @@
     home.setAttribute("href", MOUNT + "index.html");
     home.textContent = "← Menu";
     box.appendChild(home);
+    const brand = document.createElement("a");
+    brand.className = "site-brand";
+    brand.href = "https://streetlore.nyc/";
+    brand.textContent = "StreetLore";
+    document.body.prepend(brand);
   }
 
   const buttons = ["light", "dark"].map(mode => {
